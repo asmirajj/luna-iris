@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    container_name: girlsapp_postgres
+    environment:
+      POSTGRES_USER: girlsapp
+      POSTGRES_PASSWORD: girlsapp
+      POSTGRES_DB: girlsapp
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+volumes:
+  dbdata:
